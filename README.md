@@ -1,36 +1,192 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskMaster Frontend
 
-## Getting Started
+Una aplicación web moderna para gestión de tareas y proyectos, construida con Next.js, TypeScript, Tailwind CSS y shadcn/ui.
 
-First, run the development server:
+## 🚀 Características
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Autenticación JWT**: Sistema completo de registro, login y gestión de sesiones
+- **Gestión de Tareas**: Crear, editar, eliminar y organizar tareas por categorías y prioridades
+- **Gestión de Proyectos**: Organizar tareas en proyectos colaborativos
+- **Dashboard Interactivo**: Vista general con estadísticas y tareas recientes
+- **Filtros Avanzados**: Búsqueda y filtrado por múltiples criterios
+- **Interfaz Moderna**: Diseño responsive con shadcn/ui
+- **Estado Global**: Gestión de estado con Zustand
+- **TypeScript**: Tipado completo para mejor desarrollo
+
+## 🛠️ Tecnologías
+
+- **Framework**: Next.js 15 con App Router
+- **Lenguaje**: TypeScript
+- **Estilos**: Tailwind CSS
+- **UI Components**: shadcn/ui
+- **Estado**: Zustand
+- **Formularios**: React Hook Form + Zod
+- **HTTP Client**: Axios
+- **Fechas**: date-fns
+- **Iconos**: Lucide React
+
+## 📦 Instalación
+
+1. **Clonar el repositorio**
+   ```bash
+   git clone <repository-url>
+   cd task-app
+   ```
+
+2. **Instalar dependencias**
+   ```bash
+   npm install
+   ```
+
+3. **Configurar variables de entorno**
+   Crear un archivo `.env.local` en la raíz del proyecto:
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:3001
+   ```
+
+4. **Ejecutar en desarrollo**
+   ```bash
+   npm run dev
+   ```
+
+5. **Abrir en el navegador**
+   ```
+   http://localhost:3000
+   ```
+
+## 🏗️ Estructura del Proyecto
+
+```
+src/
+├── app/                    # Páginas de Next.js App Router
+│   ├── dashboard/         # Dashboard principal
+│   ├── login/            # Página de login
+│   ├── register/         # Página de registro
+│   ├── tasks/            # Gestión de tareas
+│   ├── projects/         # Gestión de proyectos
+│   ├── users/            # Gestión de usuarios
+│   └── settings/         # Configuración
+├── components/           # Componentes React
+│   ├── auth/            # Componentes de autenticación
+│   ├── dashboard/       # Componentes del dashboard
+│   ├── tasks/           # Componentes de tareas
+│   ├── projects/        # Componentes de proyectos
+│   ├── layout/          # Layouts y navegación
+│   └── ui/              # Componentes UI de shadcn
+├── services/            # Servicios de API
+├── store/               # Stores de Zustand
+└── types/               # Tipos TypeScript
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 Configuración
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Variables de Entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `NEXT_PUBLIC_API_URL`: URL del backend TaskMaster (por defecto: http://localhost:3001)
 
-## Learn More
+### Scripts Disponibles
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev`: Ejecuta el servidor de desarrollo
+- `npm run build`: Construye la aplicación para producción
+- `npm run start`: Ejecuta la aplicación en modo producción
+- `npm run lint`: Ejecuta el linter
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📱 Funcionalidades
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Autenticación
+- Registro de usuarios con validación
+- Login con JWT
+- Gestión de sesiones persistentes
+- Logout automático
 
-## Deploy on Vercel
+### Dashboard
+- Estadísticas de tareas y proyectos
+- Tareas recientes
+- Proyectos activos
+- Vista general del progreso
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Gestión de Tareas
+- Crear, editar y eliminar tareas
+- Asignar categorías y prioridades
+- Establecer fechas límite
+- Filtrar y buscar tareas
+- Asignar tareas a proyectos
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Gestión de Proyectos
+- Crear y gestionar proyectos
+- Asignar usuarios a proyectos
+- Ver tareas asociadas
+- Seguimiento del progreso
+
+## 🎨 Componentes UI
+
+La aplicación utiliza shadcn/ui para componentes consistentes y accesibles:
+
+- **Cards**: Para mostrar información organizada
+- **Buttons**: Con variantes y estados
+- **Forms**: Con validación y manejo de errores
+- **Modals**: Para formularios y detalles
+- **Badges**: Para estados y categorías
+- **Select**: Para opciones y filtros
+- **Input**: Con validación y estilos
+
+## 🔐 Seguridad
+
+- Autenticación JWT con interceptores automáticos
+- Validación de formularios con Zod
+- Protección de rutas con layout protegido
+- Manejo seguro de tokens
+
+## 📊 Estado Global
+
+### Auth Store
+- Gestión de usuario autenticado
+- Token JWT
+- Estado de autenticación
+- Funciones de login/logout
+
+### Task Store
+- Lista de tareas
+- Filtros aplicados
+- Tareas filtradas
+- Operaciones CRUD
+
+### Project Store
+- Lista de proyectos
+- Filtros aplicados
+- Proyectos filtrados
+- Operaciones CRUD
+
+## 🚀 Despliegue
+
+### Vercel (Recomendado)
+1. Conectar repositorio a Vercel
+2. Configurar variables de entorno
+3. Desplegar automáticamente
+
+### Otros Proveedores
+- Netlify
+- Railway
+- Heroku
+
+## 🤝 Contribución
+
+1. Fork el repositorio
+2. Crear una rama para tu feature
+3. Commit tus cambios
+4. Push a la rama
+5. Crear un Pull Request
+
+## 📝 Licencia
+
+Este proyecto está bajo la Licencia MIT.
+
+## 🆘 Soporte
+
+Para soporte técnico o preguntas:
+- Crear un issue en GitHub
+- Contactar al equipo de desarrollo
+
+---
+
+**TaskMaster Frontend** - Gestión moderna de tareas y proyectos
